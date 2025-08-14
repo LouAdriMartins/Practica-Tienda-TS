@@ -188,56 +188,35 @@ const maxikiosko: TiendaInterface = {
 vender(maxikiosko, 344)
 console.log(maxikiosko)*/
 
-/* 
-Crear la class Item
-    -nombre
-    -precio
-    -id
-    -descripcion
+//********************************************************************************/
+//******************************--- CLASE 4: POO ---******************************/
+//********************************************************************************/
 
-    -Crear un metodo:
-        -Mostrar item: Mostrara por consola el mensaje: {nombre} es {descripcion} y cuesta ${precio} Rupias
-
-Crear la class Tienda
-    -nombre
-    -cantidad_dinero_en_cuenta
-    -items: Item[],
-    -id
-
-    -Crear metodos:
-    -buscarItemPorId(id_item_buscado) 
-        -buscar en la lista de items el item buscado y devolvera el mismo, sino devolvera null
-    -eliminarPorId(id_item_buscado): boolean
-        -eliminar el item con el id recibido
-    -vender(id_item_vendido) 
-        -Buscar el item en la lista de items, si existe lo va a eliminar y incrementara su cantidad de dinero en cuenta igual al precio del item
-        -Si no hay item con ese id lanzar mensaje de error "Producto no encontrado"
-    
-    Crear una herencia ItemTienda extends Item
-    -stock
-    -setStock(nuevo_stock) y va a guardar el nuevo stock como valor de stock
-
-    - modificarStockItemPorId(id_item_buscado, cantidad)
-        -checkear que la cantidad a decrementar sea menor o igual que el stock del item con el id buscado
-        -Si es menor decrementar el stock del item utilizando setStock
-        item = this.buscarItemPorId(id)
-        if(item.stock >= cantidad_decrementar){
-            item.setStock(item.stock - cantidad_decrementar)
-        }
-
-
-
+/* Actividad 1: Creación de clases:
+Crear una class Item, que contenga las siguientes propiedades:
+    - nombre
+    - precio
+    - id
+    - descripcion
+Crear otra clase Tienda, que contenga las siguientes propiedades:
+    - nombre
+    - cantidad_dinero_en_cuenta
+    - items: Item[]
+    - id
 */
 
-/*class Item {
-    // propiedades de la clase Item
-    nombre: string
-    precio: number
-    id: number
-    descripcion: string
-    // El constructor se usa para inicializar las propiedades de la clase
+// Inicio de código de la actividad 1
+/* 
+// Comento la actividad 1 para no repetir el código y poder hacer la dos sin perder el proceso
+console.log("ACTIVIDAD 1: Creación de clases Item y Tienda")
+
+// **** Creo mi clase Item ****
+class Item {
+    nombre: string       // Nombre del producto
+    precio: number       // Precio del producto
+    id: number           // Identificador único del producto (código de barras)
+    descripcion: string  // Descripción del producto
     constructor(nombre: string, precio: number, id: number, descripcion: string) {
-        // Los condicionales se crean antes de asignar las propiedades para validar que no estén vacías
         if (!nombre || !precio || !id || !descripcion) {
             console.error("Error: Todos los campos son obligatorios")
         }
@@ -246,149 +225,246 @@ Crear la class Tienda
         this.id = id
         this.descripcion = descripcion
     }
-    // Las clases además de tener propiedades, pueden tener métodos que realicen acciones
-    mostrarItem(): void {
-        console.log(`${this.nombre} es ${this.descripcion} y cuesta $${this.precio} Rupias`)
-    }
-}*/
+}
+// Instancio mi clase Item
+const item_1 = new Item ('Remera', 15000, 1, 'Remera de algodón')
+const item_2 = new Item ('Pantalón', 25000, 2, 'Pantalón de gabardina')
+const item_3 = new Item ('Vestido', 30000, 3, 'Vestido de seda')
+const item_4 = new Item ('Campera', 40000, 4, 'Campera de cuero')
+// Imprimo una lista de los items creados para verlos en consola
+console.log("Lista de Items creados:")
+console.log(item_1)
+console.log(item_2)
+console.log(item_3)
+console.log(item_4)
 
-/*class Tienda {
-    nombre: string
-    dinero_en_cuenta: number
-    id: number
-    items_en_venta: Item[] = []
-    constructor(nombre: string, dinero_en_cuenta: number, id: number) {
-        if (!nombre || !dinero_en_cuenta || !id) {
+// *** Creo mi clase Tienda ***
+class Tienda {
+    nombre: string                     // Nombre de la tienda
+    cantidad_dinero_en_cuenta: number  // Cantidad de dinero en la cuenta
+    id: number                         // Identificador único de la tienda
+    items: Item[] = []                 // Lista de items en venta inicalmente esta vacía (una buena práctica es colocar estos valores que ya tienen un valor por defecto al final del tipado de propiedades)
+    constructor(nombre: string, cantidad_dinero_en_cuenta: number, id: number) {
+        if (!nombre || !cantidad_dinero_en_cuenta || !id) {
             console.error("Error: Todos los campos son obligatorios")
         }
         this.nombre = nombre
-        this.dinero_en_cuenta = dinero_en_cuenta
+        this.cantidad_dinero_en_cuenta = cantidad_dinero_en_cuenta
         this.id = id
     }
-    buscarItemPorId(id_item_buscado: number): Item | null {
-        for (const item of this.items_en_venta) {
+}
+// Instancio mi clase Tienda
+const tienda_1 = new Tienda('Tienda de Ropa', 100000, 1)
+// Agrego los items a la tienda usando el método push
+tienda_1.items.push(item_1)
+tienda_1.items.push(item_2)
+tienda_1.items.push(item_3)
+tienda_1.items.push(item_4)
+// Imprimo la tienda para ver sus detalles
+console.log("Detalles de la tienda:")
+console.log(tienda_1) */
+
+// Fin de código de la actividad 1
+
+//********************************************************************************/
+/* Actividad 2: Creación de métodos:
+Crear una class Item, que contenga las siguientes propiedades:
+    - nombre
+    - precio
+    - id
+    - descripcion
+    * Crear un método:
+        - Mostrar item: Mostrará por consola el mensaje: {nombre} es {descripcion} y cuesta ${precio} Rupias
+Crear otra clase Tienda, que contenga las siguientes propiedades:
+    - nombre
+    - cantidad_dinero_en_cuenta
+    - items: Item[]
+    - id
+    * Crear métodos:
+    - buscarItemPorId(id_item_buscado)
+        - Buscar en la lista de items el item buscado y devolverá el mismo, sino devolverá null
+    - eliminarPorId(id_item_buscado): boolean
+        - Eliminar el item con el id recibido
+    - vender(id_item_vendido)
+        - Buscar el item en la lista de items, si existe lo va a eliminar y aumentará su cantidad de dinero en cuenta igual al precio del item vendido
+        - Si no hay item con ese id lanzar mensaje de error "Producto no encontrado"
+*/
+
+// Inicio de código de la actividad 2
+/*
+console.log("ACTIVIDAD 2: Creación de métodos en las clases Item y Tienda")
+
+// **** Creo mi clase Item ****
+class Item {
+    nombre: string       // Nombre del producto
+    precio: number       // Precio del producto
+    id: number           // Identificador único del producto (código de barras)
+    descripcion: string  // Descripción del producto
+    constructor(nombre: string, precio: number, id: number, descripcion: string) {
+        this.nombre = nombre
+        this.precio = precio
+        this.id = id
+        this.descripcion = descripcion
+    }
+    // La creación de métodos se realiza dentro de la clase y después del contructor. Son funciones que pertenecen a la clase y pueden acceder a sus propiedades.
+    // Método para mostrar el item por consola
+    mostrarItem(): void {
+        console.log(`${this.nombre} es ${this.descripcion} y cuesta $${this.precio} Rupias`)
+    }
+}
+// Instancio mi clase Item (creo varios items de artículos que se pueden vender en mi tienda)
+const item_1 = new Item ('Remera', 15000, 1, 'Remera de algodón')
+const item_2 = new Item ('Pantalón', 25000, 2, 'Pantalón de gabardina')
+const item_3 = new Item ('Vestido', 30000, 3, 'Vestido de seda')
+const item_4 = new Item ('Campera', 40000, 4, 'Campera de cuero')
+
+// Llamo al método mostrarItem de cada item para mostrar sus detalles en consola
+console.log(" - Detalles de los items creados usando método mostrarItem:")
+item_1.mostrarItem()
+item_2.mostrarItem()
+item_3.mostrarItem()
+item_4.mostrarItem()
+
+// *** Creo mi clase Tienda ***
+class Tienda {
+    nombre: string                     // Nombre de la tienda
+    cantidad_dinero_en_cuenta: number  // Cantidad de dinero en la cuenta
+    id: number                         // Identificador único de la tienda
+    items: Item[] = []                 // Lista de items en venta inicalmente esta vacía (una buena práctica es colocar estos valores que ya tienen un valor por defecto al final del tipado de propiedades)
+    constructor(nombre: string, cantidad_dinero_en_cuenta: number, id: number) {
+        this.nombre = nombre
+        this.cantidad_dinero_en_cuenta = cantidad_dinero_en_cuenta
+        this.id = id
+    }
+
+    // Método para buscar un item por su id
+    // Le asigno la popiedad de id_item_buscado (para buscar el artículo por su id) de Retorna el item si lo encuentra, o null si no lo encuentra. Este método se crea para ser usado en otros métodos de la clase Tienda, como eliminar o vender un item.
+    buscarItemPorId(id_item_buscado: number) : Item | null {
+        // Recorro la lista de items en venta y accedo al item que necesito
+        for (const item of this.items) {
             if (item.id === id_item_buscado) {
+                //console.log(`Item encontrado: ${item.nombre}`) // Mensaje de confirmación si se encuentra el item
                 return item
             }
         }
         return null
     }
+
+    // Método para eliminar un item por su id
     eliminarPorId(id_item_buscado: number): boolean {
-        const item_existente = this.buscarItemPorId(id_item_buscado)
-        if (!item_existente) {
+
+        const itemEliminado = this.items.find(item => item.id === id_item_buscado) // variable que guarda el item que se va a eliminar, si no existe devuelve undefined
+        // Creo un variable con la cantidad inicial de items para comparar después
+        const cantidadInicial = this.items.length
+
+        // Uso filter para crear un nuevo array con todos los items excepto el que tiene el id igual a id_item_buscado y guardo este nuevo array en this.items que es el array que contiene los items de la tienda
+        // Si la cantidad de items del array this.items es menor que la cantidad inicial, significa que se eliminó un item
+        // Si no se eliminó ningún item, devuelve false
+        // Si se eliminó un item, devuelve true
+        this.items = this.items.filter(item => item.id !== id_item_buscado)
+
+        if (this.items.length < cantidadInicial) {
+            // Uso '?' (conocido como operador de acceso opcional) para evitar errores si el item no existe
+            console.log(`Item ${itemEliminado?.nombre} con id ${id_item_buscado} eliminado correctamente.`)
+            return true
+        } else {
+            console.error(`Error: No se encontró un item con id ${id_item_buscado}.`)
             return false
         }
-        this.items_en_venta = this.items_en_venta.filter(
-            item => item.id !== id_item_buscado
-        )
-        return true
     }
-    vender(id_item_vendido: number): void {
-        const item_buscado = this.buscarItemPorId(id_item_vendido)
-        if (!item_buscado) {
-            console.error("Error: Producto no encontrado")
+
+    // Método para vender un item
+    vender(id_item_a_vender: number): void {
+        const item = this.buscarItemPorId(id_item_a_vender) // Busco el item por su id usando el método buscarItemPorId
+        if (!item) {
+            console.error("Producto no encontrado") // Si no se encuentra el item, lanza un error por consola
             return
         }
-        this.eliminarPorId(id_item_vendido)
-        console.log(`Vendido: ${item_buscado.nombre} por $${item_buscado.precio} Rupias`)
-        this.dinero_en_cuenta += item_buscado.precio
-    }
-    modificarStockItemPorId(id_item_buscado: number, cantidad: number, tienda: Tienda): void {
-        const item = tienda.buscarItemPorId(id_item_buscado)
-        if (item && item instanceof ItemTienda) { // Verificar que el item existe y es de tipo ItemTienda
-            if (item.stock >= cantidad) {
-                item.setStock(item.stock - cantidad)
-                console.log(`Stock de ${item.nombre} modificado. Nuevo stock: ${item.stock}`)
-            } else {
-                console.error("Error: No hay suficiente stock para decrementar")
-            }
-        } else {
-            console.error("Error: Item no encontrado o no es de tipo ItemTienda")
-        }
-    }  
-}
-
-// Crear una clase ItemTienda que herede de Item
-class ItemTienda extends Item {
-    stock: number
-    constructor(nombre: string, precio: number, id: number, descripcion: string, stock: number) {
-        super(nombre, precio, id, descripcion) // Llamar al constructor de la clase padre Item heredada
-        this.stock = stock
-    }
-    // Método para establecer el stock, asegurando que no sea negativo
-    setStock(nuevo_stock: number): void {
-        if (nuevo_stock < 0) {
-            console.error("Error: El stock no puede ser negativo")
-            return
-        }
-        this.stock = nuevo_stock
-    }
-}*/
-
-// Creando instancias de Item y Tienda
-/*const item1 = new Item("Papas Fritas", 150, 1, "Papas fritas de 200g")
-const item2 = new Item("Galletas", 200, 2, "Galletas de chocolate")
-const item3 = new Item("Facturas", 100, 3, "Con crema o media luna")
-
-const tienda1 = new Tienda("Almacen Felipe", 1000, 1)
-
-const itemTienda1 = new ItemTienda("Bebida Energética", 250, 4, "Bebida energética de 500ml", 50)
-const itemTienda2 = new ItemTienda("Chocolina", 300, 5, "Galleta de chocolate con crema", 30)
-
-// Llamando al método mostrarItem de cada item para mostrar sus detalles
-item1.mostrarItem()
-item2.mostrarItem()
-item3.mostrarItem()
-
-// Ya que la lista de items_en_venta es un array que inicializamos como vacio, podemos usar el método push para agregar nuevos items a la tienda
-tienda1.items_en_venta.push(item1)
-tienda1.items_en_venta.push(item2)
-tienda1.items_en_venta.push(item3)
-
-tienda1.items_en_venta.push(itemTienda1) // Agregar un item de tipo ItemTienda a la tienda
-tienda1.items_en_venta.push(itemTienda2) // Agregar otro item de tipo ItemTienda a la tienda
-
-console.log(tienda1)
-
-// Usar metodos de la tienda
-tienda1.vender(1) // Vender el item con id 1 (Papas Fritas)
-console.log(tienda1) // Ver el estado de la tienda después de la venta
-
-tienda1.vender(4) // Intentar vender un item que no existe (id 4)
-console.log(tienda1) // Ver el estado de la tienda después del intento de venta fallido
-
-// Eliminar un item por id
-tienda1.eliminarPorId(2) // Eliminar el item con id 2
-console.log(tienda1) // Ver el estado de la tienda después de eliminar el item
-
-// Buscar un item por id
-const itemBuscado = tienda1.buscarItemPorId(3) // Buscar el item con id 3
-if (itemBuscado) {
-    console.log(`Item encontrado: ${itemBuscado.nombre}`) // Mostrar el nombre del item encontrado
-}
-else {
-    console.log("Item no encontrado") // Mensaje si el item no existe
-}
-
-// Mostrar los items en venta de la tienda usando los items de tipo Item y ItemTienda
-console.log("Items en venta en la tienda:")
-// Mostrar los items en venta de la tienda
-for (const item of tienda1.items_en_venta) {
-    item.mostrarItem() // Llamar al método mostrarItem de cada item para mostrar sus detalles
-}
-// Mostrar el stock de los items de tipo ItemTienda
-for (const item of tienda1.items_en_venta) {
-    if (item instanceof ItemTienda) { // Verificar si el item es una instancia de ItemTienda
-        console.log(`Stock de ${item.nombre}: ${item.stock}`)
+        // Si se encuentra el item, lo elimino de la lista de items y aumento la cantidad de dinero en cuenta de la tienda
+        this.eliminarPorId(id_item_a_vender)
+        this.cantidad_dinero_en_cuenta += item.precio // Aumento la cantidad de dinero en cuenta por el precio del item vendido
+        console.log(`Vendido: ${item.nombre} por $${item.precio} Rupias, dinero en cuenta actualizado: $${this.cantidad_dinero_en_cuenta}`)
     }
 }
-// Mostrar el stock de un item específico de tipo ItemTienda
-if (itemTienda1 instanceof ItemTienda) {
-    itemTienda1.mostrarItem() // Llamar al método mostrarItem de ItemTienda para mostrar sus detalles, incluyendo el stock
-}*/
+// Instancio mi clase Tienda
+const tienda_1 = new Tienda('Tienda de Ropa', 100000, 1)
+// Agrego los items a la tienda usando el método push
+tienda_1.items.push(item_1)
+tienda_1.items.push(item_2)
+tienda_1.items.push(item_3)
+tienda_1.items.push(item_4)
+// Imprimo la tienda para ver sus detalles
+console.log("Detalles de la tienda:")
+console.log(tienda_1)
 
-// ***************************** TAREA DE CREACION DE TIENDA ONLINE *******************************
+// Uso los métodos de la tienda por separado para ver como funcionan
+// 1. buscarItemPorId
+const itemBuscado = tienda_1.buscarItemPorId(2)         // Busco el item con id 2
+// 2. eliminarPorId
+//const itemEliminado = tienda_1.eliminarPorId(2)         // Elimino el item con id 2
+// imprimo la tienda para ver el estado después de eliminar el item
+//console.log(" - Estado de la tienda después de eliminar el item:")
+//console.log(tienda_1)
+// 3. vender
+tienda_1.vender(2) // Vendo el item con id 2
+// imprimo la tienda para ver el estado después de vender el item
+console.log(` - Estado de la tienda después de vender el item: ${itemBuscado?.nombre} con id ${itemBuscado?.id}`)
+console.log(tienda_1)
+*/
+// Fin de código de la actividad 2
 
+//********************************************************************************/
+/* Actividad 3: Creación de Herencia:
+I) Crear una class Item, que contenga las siguientes propiedades:
+    - nombre
+    - precio
+    - id
+    - descripcion
+
+    * Crear un método:
+        1- Mostrar item: Mostrará por consola el mensaje: {nombre} es {descripcion} y cuesta ${precio} Rupias
+
+II) Crear una herencia ItemTienda extends Item: Agregar las siguientes propiedades:
+    - stock
+
+    * Crear métodos:
+        1- setStock(nuevo_stock) y va a guardar el nuevo stock como valor de stock
+
+IIi) Crear clase Tienda, que contenga las siguientes propiedades (AHORA VA A TENER ITEMS DE TIPO ItemTienda):
+    - nombre
+    - cantidad_dinero_en_cuenta
+    - items: ItemTienda[]
+    - id
+
+    * Crear métodos:
+        1- buscarItemPorId(id_item_buscado)
+            - Buscar en la lista de items el item buscado y devolverá el mismo, sino devolverá null
+        2- eliminarPorId(id_item_buscado): boolean
+            - Eliminar el item con el id recibido
+
+        NUEVOS METODOS USANDO HERENCIA
+        3- modificarStockItem(item : ItemTienda, cantidad)
+            -checkear que la cantidad a decrementar sea menor o igual que el stock del item con el id buscado
+            -Si es menor decrementar el stock del item utilizando setStock
+                item = this.buscarItemPorId(id)
+                if(item.stock >= cantidad_decrementar){
+                    item.setStock(item.setStock - cantidad)
+                }
+        4- vender(id_item_a_vender cantidad_vendida)
+            -Buscar el item en la lista de items, si existe lo va a decrementar usando modificarStockItem y incrementara su cantidad de dinero por la (cantidad_vendida * precio * margen_ganancia)
+            -Si no hay item con ese id lanzar mensaje de error "Producto no encontrado"
+            -Si el stock del item es 0 lanzar mensaje de error "Producto agotado"
+        5- comprar(nuevo_item: Item, cantidad: number, margen_gancia: number)
+            -Calcular el costo de la operacion y en caso de ser mayor a la cantidad de dinero en cuenta lanzar un error por consola diciendo, no se puede realizar la operacion, motivo: no hay dinero suficiente
+            -Crear un ItemTienda a partir de Item
+            -pushear a la lista de items
+*/
+
+// Inicio de código de la actividad 3
+/*
+console.log("ACTIVIDAD 3: Herencia de clases")
+
+// **** Creo mi clase Item ****
 class Item {
     nombre: string
     precio: number
@@ -400,58 +476,50 @@ class Item {
         this.id = id
         this.descripcion = descripcion
     }
+    
     mostrarItem(): void {
-        console.log(`${this.nombre} es ${this.descripcion} y cuesta ${this.precio}`)
+        console.log(`${this.nombre} es ${this.descripcion} y cuesta $${this.precio} Rupias`)
     }
 }
 
-interface ItemTiendaConstructorParams {
-    nombre: string, 
-    precio: number, 
-    id: number, 
-    descripcion: string, 
-    margen_ganancia: number, 
-    stock: number
-}
-
+// *** Creo mi herencia de clase item con las nuevas propiedades ***
+// Esta nueva clase hereda entonces las propiedades de la clase Item y también sus métodos. Pero es especial porque agrega una nueva propiedad 'stock' y un nuevo método 'setStock' para actualizar el stock del item.
+// La principal idea de esto es que ahora la tienda ya no va a tener los items de la clase Item, sino que va a tener los items de la clase ItemTienda, que son los mismos pero con una propiedad adicional (stock) y un método adicional (setStock).
 class ItemTienda extends Item {
+    // Agrego las propiedades especiales (adicionales) que va a tener la clase ItemTienda
     stock: number
-    margen_ganancia: number
-    constructor(
-        {
-            nombre, 
-            precio, 
-            id, 
-            descripcion, 
-            margen_ganancia, 
-            stock
-        } 
-        : ItemTiendaConstructorParams
-    ) {
-        super(nombre, precio, id, descripcion)
-        this.stock = stock
-        this.margen_ganancia = margen_ganancia
+    // Creo igualmente la funcion constructora para inicializar las propiedades de la clase padre y las de la clase hija
+    constructor(nombre: string, precio: number, id: number, descripcion: string, stock: number) {
+        super(nombre, precio, id, descripcion) // Llamo al constructor de la clase padre Item para inicializar sus propiedades
+        this.stock = stock // Inicializo la nueva propiedad 'stock'
     }
-    setStock(nuevo_stock: number) {
-        if (nuevo_stock < 0) {
-            console.error('El Stock no puede ser negativo')
-        }
-        this.stock = nuevo_stock
+    // Método para establecer el stock
+    setStock(nuevo_stock: number): void {
+        this.stock = nuevo_stock // Actualizo el stock con el nuevo valor
+        console.log(`Nuevo stock para ${this.nombre}: ${this.stock}`)
     }
 }
+// Instancio mi clase ItemTienda (ya no usaría Item porque ahora la tienda va a tener items de tipo ItemTienda)
+const itemTienda_1 = new ItemTienda ('Remera', 15000, 1, 'Remera de algodón', 20)
+const itemTienda_2 = new ItemTienda ('Pantalón', 25000, 2, 'Pantalón de gabardina', 15)
+const itemTienda_3 = new ItemTienda ('Vestido', 30000, 3, 'Vestido de seda', 5)
+const itemTienda_4 = new ItemTienda ('Campera', 40000, 4, 'Campera de cuero', 10)
 
+// *** Creo mi clase Tienda ***
+// Ahora quiero que la tienda tenga items de tipo ItemTienda, por lo que en vez de usar Item como tipo de los items, uso ItemTienda
 class Tienda {
     nombre: string
-    cantidad_de_dinero_en_cuenta: number
-    items: ItemTienda[] = []
+    cantidad_dinero_en_cuenta: number
     id: number
-    constructor(nombre: string, cantidad_de_dinero_en_cuenta: number, id: number) {
+    items: ItemTienda[] = []
+    constructor(nombre: string, cantidad_dinero_en_cuenta: number, id: number) {
         this.nombre = nombre
-        this.cantidad_de_dinero_en_cuenta = cantidad_de_dinero_en_cuenta
+        this.cantidad_dinero_en_cuenta = cantidad_dinero_en_cuenta
         this.id = id
     }
 
-    buscarItemPorId(id_item_buscado: number): null | ItemTienda {
+    // Método para buscar un item por su id
+    buscarItemPorId(id_item_buscado: number) : ItemTienda | null {
         for (const item of this.items) {
             if (item.id === id_item_buscado) {
                 return item
@@ -459,152 +527,61 @@ class Tienda {
         }
         return null
     }
+
+    // Método para eliminar un item por su id
     eliminarPorId(id_item_buscado: number): boolean {
-        const index = this.items.findIndex(item => item.id === id_item_buscado)
-        if (index !== -1) {
-            this.items.splice(index, 1)
+        const itemEliminado = this.items.find(item => item.id === id_item_buscado)
+        const cantidadInicial = this.items.length
+        this.items = this.items.filter(item => item.id !== id_item_buscado)
+        if (this.items.length < cantidadInicial) {
+            console.log(`Item ${itemEliminado?.nombre} con id ${id_item_buscado} eliminado correctamente.`)
             return true
+        } else {
+            console.error(`Error: No se encontró un item con id ${id_item_buscado}.`)
+            return false
         }
-        return false
     }
 
-    vender(id_item_a_vender: number, cantidad_vendida: number): void {
+    // Método para modificar el stock de un item por su id
+    // Este método busca el item por su id y modifica su stock usando el método setStock
+    modificarStockItemPorId(item: ItemTienda, cantidad: number): boolean {
+        if (item.stock >= cantidad) {
+            item.setStock(item.stock - cantidad) // Uso el método setStock de la clase ItemTienda para actualizar el stock
+            console.log(`Stock actualizado para ${item.nombre}: ${item.stock}`)
+            return true
+        }
+        else {
+            console.error(`Error: No se puede reducir el stock de ${item.nombre} a ${cantidad}. Stock actual: ${item.stock}`)
+            return false
+        }
+    }
+
+    // Método para vender un item (va a ser modificado para usar ItemTienda)
+    /*
+    vender(id_item_a_vender: number): void {
         const item = this.buscarItemPorId(id_item_a_vender)
         if (!item) {
             console.error("Producto no encontrado")
             return
         }
-        if (cantidad_vendida <= 0) {
-            console.error("La cantidad debe ser mayor a 0")
-            return
-        }
-        if (cantidad_vendida > item.stock) {
-            console.error("Producto agotado")
-            return
-        }
-        item.setStock(item.stock - cantidad_vendida)
-        this.cantidad_de_dinero_en_cuenta += (item.precio * cantidad_vendida)
+        this.eliminarPorId(id_item_a_vender)
+        this.cantidad_dinero_en_cuenta += item.precio
+        console.log(`Vendido: ${item.nombre} por $${item.precio} Rupias, dinero en cuenta actualizado: $${this.cantidad_dinero_en_cuenta}`)
     }
-    comprar(nuevo_item: Item, cantidad: number, margen_ganancia: number): boolean {
 
-        const costo_compra = nuevo_item.precio * cantidad
-        if (this.cantidad_de_dinero_en_cuenta < costo_compra) {
-            console.error("No hay dinero suficiente")
-            return false
-        }
-
-        const item_existente = this.buscarItemPorId(nuevo_item.id)
-        
-        if (item_existente) {
-            this.cantidad_de_dinero_en_cuenta -= costo_compra
-            item_existente.setStock(item_existente.stock + cantidad)
-            return true
-        } 
-        else {
-            this.crearItemTienda({
-                nombre: nuevo_item.nombre,
-                precio: nuevo_item.precio,
-                id: nuevo_item.id,
-                descripcion: nuevo_item.descripcion,
-                stock: cantidad,
-                margen_ganancia: margen_ganancia
-            })
-            this.cantidad_de_dinero_en_cuenta -= costo_compra
-            return true
-        }
-    }
-    crearItemTienda(
-        {
-            nombre, 
-            precio, 
-            id, 
-            descripcion, 
-            stock, 
-            margen_ganancia
-        }: ItemTiendaConstructorParams
-    ): void {
-        const nuevo_item_tienda = new ItemTienda({nombre, precio, id, descripcion, stock, margen_ganancia})
-        this.items.push(nuevo_item_tienda)
-    }
 }
 
+// Instancio mi clase Tienda
+const tienda_1 = new Tienda('Tienda de Ropa', 100000, 1)
 
-// Creando instancias de Item y Tienda
-const item1 = new Item("Papas Fritas", 150, 1, "Papas fritas de 200g")
-const item2 = new Item("Galletas", 200, 2, "Galletas de chocolate")
-const item3 = new Item("Facturas", 100, 3, "Con crema o media luna")
+// pusheo mis items de tipo ItemTienda a la tienda para tenerlos disponibles
+tienda_1.items.push(itemTienda_1)
+tienda_1.items.push(itemTienda_2)
+tienda_1.items.push(itemTienda_3)
+tienda_1.items.push(itemTienda_4)
 
-const tienda1 = new Tienda("Almacen Felipe", 1000, 1)
+console.log("Detalles de la tienda:")
+console.log(tienda_1)
 
-const itemTienda1 = new ItemTienda("Bebida Energética", 250, 4, "Bebida energética de 500ml", 50)
-const itemTienda2 = new ItemTienda("Chocolina", 300, 5, "Galleta de chocolate con crema", 30)
-
-// Llamando al método mostrarItem de cada item para mostrar sus detalles
-item1.mostrarItem()
-item2.mostrarItem()
-item3.mostrarItem()
-
-// Ya que la lista de items_en_venta es un array que inicializamos como vacio, podemos usar el método push para agregar nuevos items a la tienda
-tienda1.items_en_venta.push(item1)
-tienda1.items_en_venta.push(item2)
-tienda1.items_en_venta.push(item3)
-
-tienda1.items_en_venta.push(itemTienda1) // Agregar un item de tipo ItemTienda a la tienda
-tienda1.items_en_venta.push(itemTienda2) // Agregar otro item de tipo ItemTienda a la tienda
-
-console.log(tienda1)
-
-// Usar metodos de la tienda
-tienda1.vender(1) // Vender el item con id 1 (Papas Fritas)
-console.log(tienda1) // Ver el estado de la tienda después de la venta
-
-tienda1.vender(4) // Intentar vender un item que no existe (id 4)
-console.log(tienda1) // Ver el estado de la tienda después del intento de venta fallido
-
-// Eliminar un item por id
-tienda1.eliminarPorId(2) // Eliminar el item con id 2
-console.log(tienda1) // Ver el estado de la tienda después de eliminar el item
-
-// Buscar un item por id
-const itemBuscado = tienda1.buscarItemPorId(3) // Buscar el item con id 3
-if (itemBuscado) {
-    console.log(`Item encontrado: ${itemBuscado.nombre}`) // Mostrar el nombre del item encontrado
-}
-else {
-    console.log("Item no encontrado") // Mensaje si el item no existe
-}
-
-// Mostrar los items en venta de la tienda usando los items de tipo Item y ItemTienda
-console.log("Items en venta en la tienda:")
-// Mostrar los items en venta de la tienda
-for (const item of tienda1.items_en_venta) {
-    item.mostrarItem() // Llamar al método mostrarItem de cada item para mostrar sus detalles
-}
-// Mostrar el stock de los items de tipo ItemTienda
-for (const item of tienda1.items_en_venta) {
-    if (item instanceof ItemTienda) { // Verificar si el item es una instancia de ItemTienda
-        console.log(`Stock de ${item.nombre}: ${item.stock}`)
-    }
-}
-// Mostrar el stock de un item específico de tipo ItemTienda
-if (itemTienda1 instanceof ItemTienda) {
-    itemTienda1.mostrarItem() // Llamar al método mostrarItem de ItemTienda para mostrar sus detalles, incluyendo el stock
-}
-
-/* 
-
-ItemProveedor: Item
-    -id_proveedor 
-
-Proveedor
-    -nombre
-    -direccion
-    -fecha_creacion
-    -id
-    -items : ItemProveedor
-
-    comprar(id_producto, cantidad_comprada) : {precio_final, item_comprado : ItemProveedor}
-    
-
+// Fin de código de la actividad 3
 */
-
